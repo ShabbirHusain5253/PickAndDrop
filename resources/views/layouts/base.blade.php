@@ -181,6 +181,14 @@
                               </p>
                             </a>
                           </li>
+                          <li class="nav-item">
+                            <a href="{{route('admin.viewPilots')}}" class="nav-link">
+                              <i class="nav-icon  fas fa-biking"></i>
+                              <p>
+                               Pilots Management
+                              </p>
+                            </a>
+                          </li>
                        @else
                          {{-- Vendor --}}
                          <li class="nav-item">
@@ -196,6 +204,15 @@
                                 <i class="nav-icon  fas fa-layer-group"></i>
                               <p>
                                 Store Category Management
+                              </p>
+                            </a>
+                          </li>
+                          <li class="nav-item">
+                            <a href="{{route('vendor.viewProducts',['vendor_id' =>
+                            Auth::user()->id])}}" class="nav-link">
+                                <i class="nav-icon  fas fa-box"></i>
+                              <p>
+                                Store Product Management
                               </p>
                             </a>
                           </li>
@@ -256,7 +273,10 @@
 <script src="{{asset('assets/plugins/toastr/toastr.min.js')}}"></script>
 <!-- TimePicker -->
 <script src="//cdnjs.cloudflare.com/ajax/libs/timepicker/1.3.5/jquery.timepicker.min.js"></script>
-
+<!-- Location Picker --->
+<script type="text/javascript"
+src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBCwM1U_sfLN-qj04Q9tOElD4_nqskWXwg"></script>
+<script src="https://unpkg.com/location-picker/dist/location-picker.min.js"></script>
 {!! toastr()->render() !!}
 
 <!-- Livewire Script -->
@@ -283,6 +303,61 @@ $(document).ready(function(){
       "responsive": true,
     });
   });
+
+  $(function () {
+  $('#example3').DataTable({
+      "paging": true,
+      "pageLength" :5,
+      "lengthChange": false,
+      "searching": true,
+      "ordering": true,
+      "info": true,
+      "autoWidth": false,
+      "responsive": true,
+    });
+  });
+
+  // Get element references
+  var confirmBtn = document.getElementById('confirmPosition');
+  var onClickPositionView = document.getElementById('onClickPositionView');
+  var onIdlePositionView = document.getElementById('onIdlePositionView');
+
+  // Initialize locationPicker plugin
+  var lp = new locationPicker('map', {
+    setCurrentPosition: true, // You can omit this, defaults to true
+  }, {
+    zoom: 20 // You can set any google map options here, zoom defaults to 15
+  });
+
+
+
+  // Listen to button onclick event
+  confirmBtn.onclick = function () {
+    // Get current location and show it in HTML
+    var location = lp.getMarkerPosition();
+    // onClickPositionView.innerHTML =   location.lat + ',' + location.lng;
+  };
+
+
+
+
+
+  // Listen to map idle event, listening to idle event more accurate than listening to ondrag event
+  google.maps.event.addListener(lp.map, 'idle', function (event) {
+    // Get current location and show it in HTML
+    var location = lp.getMarkerPosition();
+    // onIdlePositionView.innerHTML =  location.lat + ',' + location.lng;
+    document.getElementById('lat').value = location.lat;
+    document.getElementById('lng').value = location.lng;
+
+  });
+
+//   var map = new locationPicker('map2', {
+//     setCurrentPosition: true, // You can omit this, defaults to true
+//   }, {
+//     zoom: 20 // You can set any google map options here, zoom defaults to 15
+//   });
+
 </script>
 
 

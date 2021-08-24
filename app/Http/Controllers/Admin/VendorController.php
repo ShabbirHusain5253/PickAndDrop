@@ -272,4 +272,27 @@ class VendorController extends Controller
             return redirect()->back();
         }
     }
+
+    public function locationPicker(Request $request,$id)
+    {
+        $updatelocation = User::where('id','=',$id)->first();
+
+        // dd($request->lat);
+
+        $updatelocation->lat = $request->lat;
+        $updatelocation->lng = $request->lng;
+
+        if($updatelocation->save())
+        {
+            Toastr::success('User Location Updated Successfully!','Success');
+
+            return redirect()->back();
+        }
+        else
+        {
+            Toastr::error('User Can,t Update Location Successfully!','Error');
+
+            return redirect()->back();
+        }
+    }
 }

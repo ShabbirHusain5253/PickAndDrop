@@ -99,6 +99,8 @@
                   <ul class="nav nav-pills">
                     <li class="nav-item"><a class="nav-link active" href="#categories" data-toggle="tab">Sub Categories</a></li>
                     <li class="nav-item"><a class="nav-link" href="#products" data-toggle="tab">Products</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#location" data-toggle="tab">Locations</a></li>
+
                   </ul>
                 </div><!-- /.card-header -->
                 <div class="card-body">
@@ -150,10 +152,53 @@
                         <div class="post">
 
                         </div>
-                    <!-- /.tab-pane -->
+
 
                     <!-- /.tab-pane -->
                   </div>
+                  <!-- /.tab-pane -->
+                  <div class="tab-pane" id="location">
+                    <div class="post">
+
+
+
+  <style type="text/css">
+    #map {
+      width: 100%;
+      height: 480px;
+    }
+  </style>
+</head>
+
+<body>
+<div id="map"></div>
+<br>
+<form action="{{route('vendor.updateLocation',['id' => $vendor_details->id])}}" method="POST" class="form-horizontal" enctype="multipart/form-data">
+    @csrf
+    <div class="form-group row">
+        <input type="hidden" class="form-control" name="lat" id="lat">
+    </div>
+    <div class="form-group row">
+        <input type="hidden" class="form-control" name="lng" id="lng">
+    </div>
+    <div class="form-group ">
+        <button type="submit" class="btn btn-primary btn-flat"  id="confirmPosition">Confirm Position</button>
+    </div>
+</form>
+<br>
+{{-- <p>On idle position: <span id="onIdlePositionView"></span></p> --}}
+
+
+
+
+
+      <!-- /.card -->
+
+                    </div>
+                <!-- /.tab-pane -->
+
+                <!-- /.tab-pane -->
+              </div>
                   <!-- /.tab-content -->
                 </div><!-- /.card-body -->
               </div>
@@ -164,7 +209,5 @@
           <!-- /.row -->
         </div><!-- /.container-fluid -->
       </section>
-      <script>
 
-      </script>
 
